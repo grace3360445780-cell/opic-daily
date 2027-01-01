@@ -11,8 +11,8 @@
   const Q = Object.fromEntries(QS.map(q => [q.id, q]));
   const XS = EXPR.flatMap(c => c.items.map((x, k) => ({ id: c.id + "-" + k, cat: c.id, fix: !!c.fix, e: x[0], k: x[1], x: x[2] })));
   const X = Object.fromEntries(XS.map(x => [x.id, x]));
-  const TY = { intro: "자기소개", desc: "묘사", rout: "루틴", past: "경험", comp: "비교·변화", ask: "질문하기", solve: "문제 해결", rexp: "관련 경험", issue: "이슈" };
-  const GROUPS = [["intro", "자기소개"], ["survey", "설문 주제"], ["role", "롤플레이"], ["surprise", "돌발 주제"]];
+  const TY = { intro: "자기소개", desc: "묘사", rout: "루틴", past: "경험", comp: "비교·변화", ask: "질문하기", solve: "문제 해결", rexp: "관련 경험", issue: "이슈", news: "뉴스·화제" };
+  const GROUPS = [["intro", "자기소개"], ["survey", "설문 주제"], ["role", "롤플레이"], ["surprise", "돌발 주제"], ["al", "AL 고난도 (14·15번)"]];
   const KEY = "opic-daily-v1";
 
   /* ---------- 저장 ---------- */
@@ -309,7 +309,9 @@
     const three = t => { const qs = t.qs; return qs.length <= 3 ? qs : [qs[0]].concat(pick(qs.slice(1), 2).sort((a, b) => a.k - b.k)); };
     const role = pick(TOPICS.filter(t => t.g === "role"), 1)[0];
     const sur = pick(TOPICS.filter(t => t.g === "surprise"), 1)[0];
-    return [Q.q001].concat(three(survey[0]), three(survey[1]), three(survey[2]), role.qs, sur.qs).map(q => Q[q.id]).slice(0, 15);
+    const al = pick(TOPICS.filter(t => t.g === "al"), 1)[0];
+    // 1 자기소개 · 2~7 설문 2개 · 8~10 돌발(2) + 설문 1 · 11~13 롤플레이 · 14~15 AL 고난도
+    return [Q.q001].concat(three(survey[0]), three(survey[1]), sur.qs.slice(0, 2), [survey[2].qs[0]], role.qs, al.qs.slice(0, 2)).map(q => Q[q.id]).slice(0, 15);
   }
   let MK = null;
   function viewMock() {
@@ -320,7 +322,7 @@
       <section class="card hero mock-hero">
         <div class="hero-txt"><h2>실전 모의고사</h2>
         <p class="small">실제 시험처럼 15문제를 이어서 풀어요. 질문을 영어 음성으로 듣고, 끝나면 바로 타이머가 시작돼요. 스크립트는 다 끝난 뒤에 볼 수 있어요.</p>
-        <p class="tiny muted">자기소개 1 · 설문 주제 3개 × 3문제 · 롤플레이 3 · 돌발 2 · 약 30분</p></div>
+        <p class="tiny muted">자기소개 1 · 설문 7 · 돌발 2 · 롤플레이 3 · AL 고난도 2 · 약 30분</p></div>
         <button class="btn block primary" data-act="mock-start">모의고사 시작</button>
         ${hamster("happy", "mascot")}
       </section>
@@ -419,6 +421,7 @@
       <div class="two"><div class="col">
       <section class="card"><h2>오픽은 이렇게 봐요</h2><ul class="glist">${(GUIDE.test || []).map(row).join("")}</ul></section>
       <section class="card"><h2>난이도 선택</h2><p class="small">${esc(GUIDE.level || "")}</p></section>
+      ${GUIDE.al ? `<section class="card"><h2>AL을 노린다면</h2><ul class="glist">${GUIDE.al.map(row).join("")}</ul><a class="btn block" href="#topics" style="margin-top:10px">AL 고난도 질문 보기</a></section>` : ""}
       </div><div class="col">
       <section class="card"><h2>추천 설문 조합</h2><ul class="glist">${(GUIDE.survey || []).map(row).join("")}</ul><div class="tip" style="margin-top:10px">${esc(GUIDE.surveyTip || "")}</div></section>
       <section class="card"><h2>점수 올리는 습관</h2><ul class="tips">${(GUIDE.tips || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>

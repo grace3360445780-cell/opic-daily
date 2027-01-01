@@ -1,6 +1,6 @@
 /* 오프라인 캐시. 앱 파일을 고치면 VERSION 숫자를 올려야 휴대폰에 새 버전이 반영됩니다. */
-const VERSION = "opic-daily-v1.0.0";
-const FILES = ["./", "index.html", "styles.css", "jua-sub.woff2", "topics.js", "topics2.js", "exprs.js", "app.js",
+const VERSION = "opic-daily-v1.1.0";
+const FILES = ["./", "index.html", "styles.css", "jua-sub.woff2", "topics.js", "topics2.js", "topics3.js", "exprs.js", "app.js",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

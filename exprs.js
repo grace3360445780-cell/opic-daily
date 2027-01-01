@@ -103,6 +103,46 @@ window.OD_EXPR = [
     ["It's hard to say, but", "딱 잘라 말하긴 어렵지만", "It's hard to say, but I'd guess it's about the same."],
     ["for example, / such as", "예를 들면", "Things such as plastic and glass are recycled."]
   ] },
+  { id: "issue", t: "AL: 이슈·의견 말하기 (15번)", d: "문제 → 원인 → 영향 → 해결책 → 결론 순서로", items: [
+    ["The biggest issue by far is", "단연 가장 큰 문제는", "The biggest issue by far is that housing has become too expensive."],
+    ["This is a big deal because", "이게 심각한 이유는", "This is a big deal because it affects young people's future."],
+    ["One of the main reasons is that", "주된 이유 중 하나는", "One of the main reasons is that cities are too crowded."],
+    ["As a result, / Because of this,", "그 결과 / 이 때문에", "As a result, many people put off getting married."],
+    ["To make matters worse,", "설상가상으로", "To make matters worse, scalpers resell tickets at crazy prices."],
+    ["It's a double-edged sword.", "양날의 검이에요.", "Social media is a double-edged sword."],
+    ["Some people argue that ..., but I think", "~라고 주장하는 사람도 있지만 저는", "Some people argue that AI will take our jobs, but I think it will create new ones."],
+    ["I think it's a shared responsibility.", "공동의 책임이라고 생각해요.", "I think it's a shared responsibility between the government and individuals."],
+    ["The government should / could", "정부는 ~해야 해요 / ~할 수 있어요", "The government could put a cap on rent increases."],
+    ["If we don't act now,", "지금 행동하지 않으면", "If we don't act now, the next generation will pay the price."],
+    ["There's no easy solution, but", "쉬운 해결책은 없지만", "There's no easy solution, but something has to change."],
+    ["It really comes down to", "결국 ~에 달려 있어요", "It really comes down to people changing their habits."]
+  ] },
+  { id: "news", t: "AL: 뉴스·화제 전하기", d: "기사 내용은 과거형·과거완료로, 내 반응은 분명하게", items: [
+    ["I recently read an article about", "최근에 ~에 관한 기사를 읽었어요", "I recently read an article about deepfake videos."],
+    ["Not long ago, I came across", "얼마 전에 ~을 우연히 봤어요", "Not long ago, I came across a news story about a tourist tax."],
+    ["According to the article / the news,", "기사(뉴스)에 따르면", "According to the news, millions of accounts had been hacked."],
+    ["It turned out that", "알고 보니", "It turned out that the video was completely fake."],
+    ["Apparently,", "듣자 하니", "Apparently, the city had been overwhelmed by visitors."],
+    ["It spread like wildfire.", "삽시간에 퍼졌어요.", "The rumor spread like wildfire on social media."],
+    ["What struck me the most was", "가장 인상 깊었던(충격적이었던) 건", "What struck me the most was how real it looked."],
+    ["My first reaction was", "처음 든 생각은", "My first reaction was that it sounded a bit strange."],
+    ["The more I thought about it, the more", "생각하면 할수록 더", "The more I thought about it, the more it made sense."],
+    ["It made me realize that", "~라는 걸 깨닫게 해 줬어요", "It made me realize that we can't believe everything online."]
+  ] },
+  { id: "adv", t: "AL: 문장 한 단계 올리기", d: "한 답에 두세 개만 섞어도 문장 수준이 달라 보여요", items: [
+    ["would have p.p.", "~했을 거예요 (과거 가정)", "That would have been unimaginable twenty years ago."],
+    ["If + 과거형, would", "~라면 ~할 텐데 (현재 가정)", "If more companies allowed remote work, rush hour wouldn't be so crowded."],
+    ["had p.p. (과거완료)", "그 전에 이미 ~했었다", "I realized that I had booked the wrong date."],
+    ["have been -ing", "계속 ~해 오고 있다", "I've been thinking about this issue a lot lately."],
+    ["What matters is", "중요한 건", "What matters is how we use technology."],
+    ["It's no exaggeration to say that", "~라고 해도 과언이 아니에요", "It's no exaggeration to say that there's a cafe on every corner."],
+    ["not only A but also B", "A뿐만 아니라 B도", "AI affects not only factory jobs but also office jobs."],
+    ["the + 비교급, the + 비교급", "~할수록 더 ~하다", "The more convenient life gets, the less active we become."],
+    ["Ironically,", "아이러니하게도", "Ironically, we have more ways to stay healthy but move less."],
+    ["That being said,", "그렇긴 해도", "That being said, there's still a gap between words and actions."],
+    ["All things considered,", "모든 걸 고려하면", "All things considered, I think the change is positive."],
+    ["which + 문장 전체", "그리고 그게 ~해요 (앞 내용 전체를 받기)", "People can't afford homes, which makes the birth rate even lower."]
+  ] },
   { id: "idiom", t: "자주 쓰는 숙어", d: "한두 개만 자연스럽게 섞어도 IH 느낌", items: [
     ["a piece of cake", "식은 죽 먹기", "The first question was a piece of cake."],
     ["kill two birds with one stone", "일석이조", "Walking with a podcast kills two birds with one stone."],
@@ -151,6 +191,14 @@ window.OD_GUIDE = {
   ],
   surveyTip: "설문은 12개 이상 골라야 해요. 핵심은 서로 겹치는 주제를 고르는 것. 음악 감상 · 공연 · 콘서트, 공원 · 걷기 · 조깅, 집 · 동네 · 집에서 보내는 휴가처럼 묶으면 준비할 이야기가 확 줄어요.",
   level: "IH가 목표면 난이도 5, AL을 노리면 5~6을 골라요. 7번 뒤 재선택에서는 '비슷하게'가 무난해요. 너무 쉬운 단계를 고르면 높은 등급이 나오기 어려워요.",
+  al: [
+    ["주제보다 말하는 수준", "AL과 IH는 주제 난이도가 아니라 답의 수준으로 갈려요. 일상 주제로도 문단 단위로, 시제를 정확하게, 2분 가까이 말할 수 있어야 해요."],
+    ["14번: 비교·변화", "과거(used to, would) ↔ 현재(현재형, 현재완료) → 변화의 이유 → 내 평가. 미래 예측(will)까지 붙이면 더 좋아요."],
+    ["15번: 사회 이슈", "문제 → 원인 → 영향 → 해결책 2개 → 결론. 정부 / 개인처럼 나눠 말하면 구조가 분명해져요."],
+    ["15번: 뉴스·화제", "언제 어디서 봤는지 → 내용(과거형, 과거완료) → 인상 깊었던 점 → 나에게 생긴 변화."],
+    ["AL이 갈리는 곳", "과거 이야기에서 현재형이 섞이지 않는지, 이유와 예시로 의견을 뒷받침하는지, 롤플레이 12번에서 대안을 여러 개 내는지."],
+    ["연습 방법", "'AL 고난도' 질문을 스크립트를 가리고 먼저 말해 본 뒤, 스크립트의 구조(순서)만 확인하고 다시 말해 보세요. 표현 모음의 AL 분류 3개도 함께."]
+  ],
   tips: [
     "스크립트는 통째로 외우지 않아요. 외운 티가 나면 감점돼요. 흐름과 핵심 표현만 가져가서 내 말로 해요.",
     "경험 질문은 처음부터 끝까지 과거형. 루틴은 현재형. 변화는 used to와 현재완료.",
